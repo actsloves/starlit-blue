@@ -13,6 +13,7 @@ const devProvider = Credentials({
 });
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  trustHost: true, // Vercel/커스텀 도메인 뒤에서 호스트 신뢰
   providers: process.env.NODE_ENV !== "production" ? [Google, devProvider] : [Google],
   session: { strategy: "jwt" },
   pages: { signIn: "/enter" },
