@@ -1,0 +1,97 @@
+// 별의 뜰 데이터 모델. 지금은 SQLite(로컬), 배포 시 Postgres(Neon)로 이식.
+// 이식성: enum 미사용(String+TS union), 배열/JSON 미사용(사진은 행), @db.* 미사용.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 자리(장소) = Place. 어드민에서 이미지별 타이틀/내용을 관리. 고른 장소가 메모리얼 배경/안치 무대.
+model Place {
+  id        String     @id @default(cuid())
+  slug      String     @unique // 안정적 식별자(파일명 기반: place-01)
+  image     String // /images/places/place-01.jpg
+  titleEn   String     @default("")
+  titleKo   String     @default("")
+  descEn    String     @default("")
+  descKo    String     @default("")
+  order     Int        @default(0)
+  active    Boolean    @default(true) // 캐러셀 노출 여부
+  createdAt DateTime   @default(now())
+  memorials Memorial[]
+}
+
+// 메모리얼 = 한 아이. id는 앱생성 짧은 nanoid(=공유 링크).
+model Memorial {
+  id                String          @id
+  place             Place?          @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  placeId           String?
+  customPlaceImage  String? // 사용자가 직접 올린 실제 장소 사진(있으면 이게 배경)
+  name              String
+  birthDate  DateTime?
+  deathDate  DateTime?
+  daysTogether Int? // 날짜를 모를 때: 대략 함께한 날수
+  epitaph    String? // 비석 문구
+  ownerToken String // 쿠키가 일치해야 관리 가능
+  owner      User?           @relation(fields: [ownerId], references: [id])
+  ownerId    String? // 미래 구글 로그인(Auth.js) 연결용, nullable
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  photos     MemorialPhoto[]
+  posts      GuestbookPost[]
+
+  @@index([placeId])
+  @@index([ownerToken])
+  @@index([ownerId])
+}
+
+model MemorialPhoto {
+  id         String   @id @default(cuid())
+  memorial   Memorial @relation(fields: [memorialId], references: [id], onDelete: Cascade)
+  memorialId String
+  url        String
+  caption    String?
+  isMain     Boolean  @default(false)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@index([memorialId])
+}
+
+// 방명록(방문의 글) — 로그인 불필요(이름 + 글).
+model GuestbookPost {
+  id         String    @id @default(cuid())
+  memorial   Memorial  @relation(fields: [memorialId], references: [id], onDelete: Cascade)
+  memorialId String
+  authorName String
+  body       String
+  createdAt  DateTime  @default(now())
+  comments   Comment[]
+
+  @@index([memorialId, createdAt])
+}
+
+model Comment {
+  id         String        @id @default(cuid())
+  post       GuestbookPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId     String
+  authorName String
+  body       String
+  createdAt  DateTime      @default(now())
+
+  @@index([postId])
+}
+
+// 미래 Auth.js(구글) 연결용. 지금은 nullable 링크만.
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  name      String?
+  image     String?
+  createdAt DateTime   @default(now())
+  memorials Memorial[]
+}

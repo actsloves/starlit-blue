@@ -1,0 +1,23 @@
+/node_modules
+/.next
+/out
+/build
+.DS_Store
+*.pem
+.env*
+!.env.example
+.vercel
+next-env.d.ts
+/.idea
+/.vscode
+
+# Prisma (local SQLite) + runtime uploads
+/prisma/dev.db
+/prisma/dev.db-journal
+/prisma/migrations/dev.db
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# 대용량 오디오 마스터 / 한글명 중복본 — 실사용은 public/audio/ambient.mp3
+*.wav
+/public/audio/별의 뜰 배경움억.mp3
