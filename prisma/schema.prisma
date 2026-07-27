@@ -1,4 +1,4 @@
-// 별의 뜰 데이터 모델. Postgres(Neon). 로컬·배포 동일 provider.
+// 푸른 별 (Blue Star) 데이터 모델. Postgres(Neon). 로컬·배포 동일 provider.
 // 이식성: enum 미사용(String+TS union), 배열/JSON 미사용(사진은 행), @db.* 미사용.
 
 generator client {

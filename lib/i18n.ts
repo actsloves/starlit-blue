@@ -44,6 +44,10 @@ const en = {
     shareHint: "Share this place with someone who loved them too.",
     copied: "Link copied.",
     noPhoto: "No photo yet",
+    setMain: "Make cover",
+    removePhoto: "Remove",
+    confirmRemove: "Remove?",
+    removing: "Removing…",
     guestbook: { heading: "Words for {name}", namePlaceholder: "Your name (optional)", bodyPlaceholder: "Say something to {name}…", submit: "Leave your words", pending: "Posting…" },
     comment: { open: "Reply", namePlaceholder: "Your name (optional)", bodyPlaceholder: "Write a reply", close: "Cancel", submit: "Post", pending: "…" },
   },
@@ -67,7 +71,7 @@ const en = {
     terms: {
       title: "Terms of Service",
       body: [
-        "Starlit Garden (“we”) offers a quiet online space to remember companion animals. By using the service, you agree to these terms.",
+        "Blue Star (“we”) offers a quiet online space to remember companion animals. By using the service, you agree to these terms.",
         "The service is free for now. If paid features are ever added, their price and terms will be shown clearly before any purchase, and payments will be handled by a payment provider such as Stripe.",
         "You keep the rights to the words and photos you add. You’re responsible for having the right to share them, and for keeping what you post lawful and respectful.",
         "We may remove content or accounts that are unlawful, abusive, or harmful to others.",
@@ -123,6 +127,10 @@ const ko: Dict = {
     shareHint: "사랑하는 사람과 함께 찾아올 수 있어요.",
     copied: "링크를 복사했어요.",
     noPhoto: "사진 없음",
+    setMain: "대표로",
+    removePhoto: "삭제",
+    confirmRemove: "지울까요?",
+    removing: "삭제 중…",
     guestbook: { heading: "{name}에게 남기는 말", namePlaceholder: "이름 (선택)", bodyPlaceholder: "{name}에게 하고 싶은 말을 남겨주세요.", submit: "말 남기기", pending: "남기는 중…" },
     comment: { open: "댓글 달기", namePlaceholder: "이름 (선택)", bodyPlaceholder: "한마디 더하기", close: "닫기", submit: "남기기", pending: "…" },
   },
@@ -146,7 +154,7 @@ const ko: Dict = {
     terms: {
       title: "이용약관",
       body: [
-        "별의 뜰(‘회사’)은 반려동물을 기억하는 조용한 온라인 공간을 제공합니다. 서비스를 이용하면 본 약관에 동의하는 것으로 봅니다.",
+        "푸른 별(‘회사’)은 반려동물을 기억하는 조용한 온라인 공간을 제공합니다. 서비스를 이용하면 본 약관에 동의하는 것으로 봅니다.",
         "현재 서비스는 무료입니다. 이후 유료 기능이 도입될 경우, 결제 전에 가격과 조건을 명확히 안내하며, 결제는 Stripe 등 결제 대행사를 통해 처리됩니다.",
         "이용자가 올린 글과 사진의 권리는 이용자에게 있습니다. 이용자는 해당 콘텐츠를 공유할 권리가 있어야 하며, 콘텐츠가 적법하고 타인을 존중하는 것이어야 합니다.",
         "위법하거나, 타인을 모욕·침해하거나, 해를 끼치는 콘텐츠·계정은 삭제될 수 있습니다.",

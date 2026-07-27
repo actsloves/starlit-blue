@@ -21,3 +21,20 @@ export async function putImage(file: File): Promise<{ url: string }> {
   await writeFile(path.join(dir, name), bytes);
   return { url: `/uploads/${name}` };
 }
+
+// 사진 삭제 — 실패해도 앱 흐름을 막지 않는다(best-effort).
+export async function deleteImage(url: string): Promise<void> {
+  try {
+    if (process.env.BLOB_READ_WRITE_TOKEN && url.startsWith("http")) {
+      const { del } = await import("@vercel/blob");
+      await del(url);
+      return;
+    }
+    if (url.startsWith("/uploads/")) {
+      const { unlink } = await import("node:fs/promises");
+      await unlink(path.join(process.cwd(), "public", url.replace(/^\//, "")));
+    }
+  } catch {
+    // 파일이 이미 없거나 삭제 실패 — 무시
+  }
+}

@@ -14,6 +14,7 @@ import ShareLink from "@/components/memorial/ShareLink";
 import GuestbookForm from "@/components/memorial/GuestbookForm";
 import CommentForm from "@/components/memorial/CommentForm";
 import AddPhoto from "@/components/memorial/AddPhoto";
+import OwnerPhotoControls from "@/components/memorial/OwnerPhotoControls";
 import { LightboxProvider, PhotoTrigger } from "@/components/memorial/Lightbox";
 
 function fmtDate(d: Date | null, locale: string): string | null {
@@ -145,6 +146,7 @@ export default async function MemorialPage({
             )}
           </div>
           <div aria-hidden className="h-6 w-40 rounded-[100%]" style={{ background: "radial-gradient(ellipse, rgba(240,189,131,0.2), rgba(240,189,131,0) 70%)" }} />
+          {owner && main && <OwnerPhotoControls memorialId={m.id} photoId={main.id} isMain />}
         </div>
 
         {/* 이름 · 날짜 · 비석 문구 */}
@@ -172,10 +174,13 @@ export default async function MemorialPage({
           {gallery.length > 0 && (
             <div className="flex flex-wrap items-center justify-center gap-3">
               {gallery.map((p, i) => (
-                <PhotoTrigger key={p.id} index={i + 1} className="cursor-zoom-in">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.url} alt="" className="h-20 w-20 rounded-[2px] object-cover opacity-85 transition-opacity duration-300 hover:opacity-100" />
-                </PhotoTrigger>
+                <div key={p.id} className="flex flex-col items-center">
+                  <PhotoTrigger index={i + 1} className="cursor-zoom-in">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.url} alt="" className="h-20 w-20 rounded-[2px] object-cover opacity-85 transition-opacity duration-300 hover:opacity-100" />
+                  </PhotoTrigger>
+                  {owner && <OwnerPhotoControls memorialId={m.id} photoId={p.id} isMain={false} />}
+                </div>
               ))}
             </div>
           )}

@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { currentUserId } from "@/auth";
-import { putImage } from "@/lib/storage";
+import { putImage, deleteImage } from "@/lib/storage";
 import { newMemorialId, newOwnerToken } from "@/lib/ids";
 
 function toDate(v: FormDataEntryValue | null): Date | null {
@@ -131,6 +131,54 @@ export async function addPhoto(fd: FormData): Promise<{ ok: true } | { error: st
   await db.memorialPhoto.create({
     data: { memorialId, url, caption: str(fd.get("caption")) || null, order: count },
   });
+  revalidatePath(`/memorial/${memorialId}`);
+  return { ok: true };
+}
+
+// 대표(커버) 사진 지정 — 소유자만. 하나만 isMain=true.
+export async function setMainPhoto(fd: FormData): Promise<{ ok: true } | { error: string }> {
+  const memorialId = str(fd.get("memorialId"));
+  const photoId = str(fd.get("photoId"));
+  if (!memorialId || !photoId) return { error: "잘못된 요청이에요." };
+  try {
+    await assertOwner(memorialId);
+  } catch {
+    return { error: "권한이 없어요." };
+  }
+  const photo = await db.memorialPhoto.findFirst({ where: { id: photoId, memorialId }, select: { id: true } });
+  if (!photo) return { error: "사진을 찾을 수 없어요." };
+
+  await db.$transaction([
+    db.memorialPhoto.updateMany({ where: { memorialId }, data: { isMain: false } }),
+    db.memorialPhoto.update({ where: { id: photoId }, data: { isMain: true } }),
+  ]);
+  revalidatePath(`/memorial/${memorialId}`);
+  return { ok: true };
+}
+
+// 사진 삭제 — 소유자만. 대표를 지우면 남은 것 중 가장 앞을 대표로 승격.
+export async function deletePhoto(fd: FormData): Promise<{ ok: true } | { error: string }> {
+  const memorialId = str(fd.get("memorialId"));
+  const photoId = str(fd.get("photoId"));
+  if (!memorialId || !photoId) return { error: "잘못된 요청이에요." };
+  try {
+    await assertOwner(memorialId);
+  } catch {
+    return { error: "권한이 없어요." };
+  }
+  const photo = await db.memorialPhoto.findFirst({
+    where: { id: photoId, memorialId },
+    select: { id: true, url: true, isMain: true },
+  });
+  if (!photo) return { error: "사진을 찾을 수 없어요." };
+
+  await db.memorialPhoto.delete({ where: { id: photo.id } });
+  await deleteImage(photo.url);
+
+  if (photo.isMain) {
+    const next = await db.memorialPhoto.findFirst({ where: { memorialId }, orderBy: { order: "asc" }, select: { id: true } });
+    if (next) await db.memorialPhoto.update({ where: { id: next.id }, data: { isMain: true } });
+  }
   revalidatePath(`/memorial/${memorialId}`);
   return { ok: true };
 }

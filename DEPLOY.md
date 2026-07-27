@@ -1,6 +1,6 @@
 # 배포 가이드 — Vercel
 
-별의 뜰을 Vercel + Neon Postgres + Vercel Blob으로 배포하는 절차.
+푸른 별(Blue Star)을 Vercel + Neon Postgres + Vercel Blob으로 배포하는 절차.
 도메인 예시는 `starlit.blue`.
 
 ## 0. 사전 준비 체크리스트
