@@ -1,0 +1,10 @@
+# CLI(vercel) 배포 시 업로드 제외. 비밀값은 Vercel 대시보드 env만 사용.
+.env
+.env.*
+!.env.example
+
+# 로컬 산출물 (Vercel이 자체 설치/빌드)
+node_modules
+.next
+prisma/dev.db
+public/uploads
