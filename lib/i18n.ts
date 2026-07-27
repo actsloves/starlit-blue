@@ -16,7 +16,7 @@ const en = {
   nest: { title: "Your places", visit: "Visit" },
   meta: {
     siteName: "Blue Star",
-    title: "Blue Star — a quiet place to remember your pet",
+    title: "Blue Star — Online Pet Memorial, a quiet place to remember them",
     titleTemplate: "%s · Blue Star",
     description:
       "A gentle online memorial for the pets we've lost. Make a lasting place for your companion — a photo, a few words — and return whenever you miss them.",
@@ -105,7 +105,7 @@ const ko: Dict = {
   nest: { title: "내 아이들", visit: "방문하기" },
   meta: {
     siteName: "푸른 별",
-    title: "푸른 별 — 반려동물을 기억하는 조용한 자리",
+    title: "푸른 별 — 반려동물 온라인 추모, 조용히 기억하는 자리",
     titleTemplate: "%s · 푸른 별",
     description:
       "떠나보낸 반려동물을 위한 조용한 온라인 추모 공간. 사진 한 장과 짧은 글로 그 아이만의 자리를 만들고, 보고 싶을 때 언제든 찾아오세요.",

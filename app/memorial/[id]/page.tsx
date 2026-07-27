@@ -184,7 +184,7 @@ export default async function MemorialPage({
               ))}
             </div>
           )}
-          {owner && <AddPhoto memorialId={m.id} />}
+          {owner && m.photos.length < 3 && <AddPhoto memorialId={m.id} />}
         </div>
 
         {/* 공유 */}

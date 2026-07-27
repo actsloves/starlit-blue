@@ -126,8 +126,11 @@ export async function addPhoto(fd: FormData): Promise<{ ok: true } | { error: st
   const photo = fd.get("photo");
   if (!(photo instanceof File) || photo.size === 0) return { error: "사진이 필요해요." };
 
-  const { url } = await putImage(photo);
+  // 사진은 메모리얼당 최대 3장.
   const count = await db.memorialPhoto.count({ where: { memorialId } });
+  if (count >= 3) return { error: "사진은 최대 3장까지 올릴 수 있어요." };
+
+  const { url } = await putImage(photo);
   await db.memorialPhoto.create({
     data: { memorialId, url, caption: str(fd.get("caption")) || null, order: count },
   });
