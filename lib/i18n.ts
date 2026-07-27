@@ -14,6 +14,13 @@ export const localeLabels: Record<Locale, string> = {
 const en = {
   common: { back: "Back", home: "Home", signIn: "Sign in", signOut: "Sign out", anon: "A quiet visitor", next: "Continue", skip: "Skip for now", close: "Close", soundOn: "Play music", soundOff: "Pause music" },
   nest: { title: "Your places", visit: "Visit" },
+  meta: {
+    siteName: "Blue Star",
+    title: "Blue Star — a quiet place to remember your pet",
+    titleTemplate: "%s · Blue Star",
+    description:
+      "A gentle online memorial for the pets we've lost. Make a lasting place for your companion — a photo, a few words — and return whenever you miss them.",
+  },
   threshold: {
     titleL1: "When you miss them,",
     titleL2: "there's still somewhere to go.",
@@ -86,6 +93,13 @@ export type Dict = typeof en;
 const ko: Dict = {
   common: { back: "돌아가기", home: "처음으로", signIn: "로그인", signOut: "로그아웃", anon: "이름 없는 방문객", next: "다음", skip: "건너뛰기", close: "닫기", soundOn: "음악 켜기", soundOff: "음악 끄기" },
   nest: { title: "내 아이들", visit: "방문하기" },
+  meta: {
+    siteName: "푸른 별",
+    title: "푸른 별 — 반려동물을 기억하는 조용한 자리",
+    titleTemplate: "%s · 푸른 별",
+    description:
+      "떠나보낸 반려동물을 위한 조용한 온라인 추모 공간. 사진 한 장과 짧은 글로 그 아이만의 자리를 만들고, 보고 싶을 때 언제든 찾아오세요.",
+  },
   threshold: {
     titleL1: "보고 싶을 때,",
     titleL2: "언제든 갈 수 있도록.",

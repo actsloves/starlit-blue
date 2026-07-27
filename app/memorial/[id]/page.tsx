@@ -24,8 +24,28 @@ function fmtDate(d: Date | null, locale: string): string | null {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const m = await db.memorial.findUnique({ where: { id }, select: { name: true } });
-  return { title: m ? `${m.name} · 별의 뜰` : "별의 뜰" };
+  const locale = await getLocale();
+  const meta = getDictionary(locale).meta;
+  const m = await db.memorial.findUnique({
+    where: { id },
+    select: {
+      name: true,
+      epitaph: true,
+      photos: { orderBy: [{ isMain: "desc" }, { order: "asc" }], take: 1, select: { url: true } },
+    },
+  });
+  if (!m) return { title: meta.siteName };
+
+  const description = m.epitaph || (locale === "ko" ? `${m.name}의 자리 · ${meta.siteName}` : `In memory of ${m.name} · ${meta.siteName}`);
+  const image = m.photos[0]?.url ?? "/images/world-1.png";
+  const title = `${m.name} · ${meta.siteName}`;
+  return {
+    title: m.name,
+    description,
+    robots: { index: false, follow: false }, // 개인 추모 페이지 — 검색 비노출, 공유 링크로만
+    openGraph: { type: "profile", siteName: meta.siteName, title, description, url: `/memorial/${id}`, images: [{ url: image, alt: m.name }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
 }
 
 export default async function MemorialPage({

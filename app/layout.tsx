@@ -19,18 +19,32 @@ const serif = Noto_Serif_KR({
   preload: false, // 한글 글리프는 크므로 프리로드하지 않는다
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
-  title: "별의 뜰",
-  description: "보고 싶을 때, 언제든 갈 수 있도록. 반려동물이 잠든, 단 하나의 자리.",
-  openGraph: {
-    title: "별의 뜰",
-    description: "보고 싶을 때, 언제든 갈 수 있도록.",
-    images: ["/images/world-1.png"],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const m = getDictionary(await getLocale()).meta;
+  const locale = await getLocale();
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    title: { default: m.title, template: m.titleTemplate },
+    description: m.description,
+    applicationName: m.siteName,
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      siteName: m.siteName,
+      title: m.title,
+      description: m.description,
+      url: "/",
+      locale: locale === "ko" ? "ko_KR" : "en_US",
+      images: [{ url: "/images/world-1.png", alt: m.siteName }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: m.title,
+      description: m.description,
+      images: ["/images/world-1.png"],
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#07060f",
