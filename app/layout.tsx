@@ -9,6 +9,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SoundToggle from "@/components/SoundToggle";
 import MyPlaces from "@/components/MyPlaces";
 import { getOwnedMemorials } from "@/lib/memorials";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 const serif = Noto_Serif_KR({
@@ -105,6 +106,8 @@ export default async function RootLayout({
             <SoundToggle />
           </div>
         </LocaleProvider>
+        {/* Google Analytics 4 — NEXT_PUBLIC_GA_ID 설정 시에만 로딩 */}
+        {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
       </body>
     </html>
   );
