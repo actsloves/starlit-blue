@@ -21,6 +21,12 @@ const en = {
     description:
       "A gentle online memorial for the pets we've lost. Make a lasting place for your companion — a photo, a few words — and return whenever you miss them.",
   },
+  blog: {
+    title: "Journal",
+    intro: "On love, loss, and remembering.",
+    empty: "No entries yet.",
+    ctaBody: "When you're ready, you can make a quiet, lasting place for your companion — free.",
+  },
   threshold: {
     titleL1: "When you miss them,",
     titleL2: "there's still somewhere to go.",
@@ -103,6 +109,12 @@ const ko: Dict = {
     titleTemplate: "%s · 푸른 별",
     description:
       "떠나보낸 반려동물을 위한 조용한 온라인 추모 공간. 사진 한 장과 짧은 글로 그 아이만의 자리를 만들고, 보고 싶을 때 언제든 찾아오세요.",
+  },
+  blog: {
+    title: "이야기",
+    intro: "사랑과 상실, 그리고 기억에 대하여.",
+    empty: "아직 글이 없어요.",
+    ctaBody: "준비가 되면, 그 아이만의 조용한 자리를 만들 수 있어요 — 무료로.",
   },
   threshold: {
     titleL1: "보고 싶을 때,",
