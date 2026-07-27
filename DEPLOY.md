@@ -15,9 +15,9 @@
 ## 1. 데이터베이스 — Neon
 
 1. https://neon.tech 에서 프로젝트 생성.
-2. 연결 문자열 두 개 확보:
+2. 연결 문자열 두 개 (Vercel의 Neon 통합이 이 이름으로 자동 주입):
    - **Pooled** (`...-pooler...`) → `DATABASE_URL`
-   - **Direct** (풀링 없음) → `DIRECT_URL`
+   - **Direct** (풀링 없음) → `DATABASE_URL_UNPOOLED`
 3. 로컬 `.env`에 두 값을 넣고, **최초 마이그레이션 + 시드**:
    ```bash
    npx prisma migrate dev --name init   # Postgres용 마이그레이션 생성 + 적용
@@ -51,8 +51,8 @@ Vercel 프로젝트 → Settings → Environment Variables (Production):
 
 | 변수 | 값 |
 |---|---|
-| `DATABASE_URL` | Neon pooled URL |
-| `DIRECT_URL` | Neon direct URL |
+| `DATABASE_URL` | Neon pooled URL (통합이 자동 주입) |
+| `DATABASE_URL_UNPOOLED` | Neon direct URL (통합이 자동 주입) |
 | `AUTH_SECRET` | `npx auth secret` 결과 |
 | `AUTH_GOOGLE_ID` | 구글 클라이언트 ID |
 | `AUTH_GOOGLE_SECRET` | 구글 클라이언트 시크릿 |

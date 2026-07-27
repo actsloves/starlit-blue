@@ -7,8 +7,8 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL") // 앱 런타임 — Neon 풀링(pooler) URL
-  directUrl = env("DIRECT_URL")   // 마이그레이션 — Neon 직접(non-pooled) URL
+  url       = env("DATABASE_URL")          // 앱 런타임 — Neon 풀링(pooler) URL
+  directUrl = env("DATABASE_URL_UNPOOLED") // 마이그레이션 — Neon 직접(non-pooled) URL
 }
 
 // 자리(장소) = Place. 어드민에서 이미지별 타이틀/내용을 관리. 고른 장소가 메모리얼 배경/안치 무대.
