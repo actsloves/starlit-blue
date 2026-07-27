@@ -15,8 +15,8 @@
     "seed": "tsx prisma/seed-places.ts"
   },
   "dependencies": {
-    "@next/third-parties": "^16.2.12",
     "@prisma/client": "^6.19.3",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.6.1",
     "nanoid": "^5.1.16",
     "next": "^16.2.7",

@@ -9,7 +9,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SoundToggle from "@/components/SoundToggle";
 import MyPlaces from "@/components/MyPlaces";
 import { getOwnedMemorials } from "@/lib/memorials";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const serif = Noto_Serif_KR({
@@ -106,8 +106,8 @@ export default async function RootLayout({
             <SoundToggle />
           </div>
         </LocaleProvider>
-        {/* Google Analytics 4 — NEXT_PUBLIC_GA_ID 설정 시에만 로딩 */}
-        {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
+        {/* Vercel Web Analytics — 방문자 통계(쿠키 없음). 대시보드 Analytics 탭에서 확인 */}
+        <Analytics />
       </body>
     </html>
   );
